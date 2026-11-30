@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Contact | Batik Adinata</title>
     <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Hubungi Batik Adinata di Masaran, Sragen untuk informasi dan pemesanan batik lewat WhatsApp.">
 </head>
-
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2360351f'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23bd8b4e' font-family='Georgia,serif'>B</text></svg>">
 <body>
     <header>
         <div class="container nav"><a class="brand" href="index.html">Batik Adinata<small>Warisan Nusantara</small></a>
@@ -17,7 +18,7 @@
         </div>
     </header>
     <main>
-        <section class="hero"><img src="images/contact-banner.jpg" alt="Motif batik">
+        <section class="hero"><img src="images/banner-contact-baru.jpeg" alt="Motif batik">
             <div class="container">
                 <div class="hero-copy">
                     <div class="eyebrow">Hubungi Kami</div>
@@ -30,19 +31,40 @@
             <div class="container contact-grid">
                 <div>
                     <div class="eyebrow">Informasi Kontak</div>
-                    <h2 class="section-head" style="text-align:left">Kami Siap Membantu</h2>
-                    <p class="muted">Alamat: Isi alamat toko Batik Adinata</p>
-                    <p class="muted">WhatsApp: Isi nomor WhatsApp</p>
-                    <p class="muted">Email: Isi alamat email</p>
-                    <p class="muted">Jam operasional: Senin–Sabtu, 09.00–17.00</p>
+<h2 class="contact-title">Kami Siap Membantu</h2>
+<ul class="contact-list">
+    <li>
+        <strong>Alamat</strong>
+        <a href="https://www.google.com/maps/search/?api=1&query=BATIK%20ADINATA%2C%20GW92%2BPV6%2C%20Kds%20III%2C%20Sidodadi%2C%20Masaran%2C%20Sragen%2C%20Jawa%20Tengah%2057282" target="_blank" rel="noopener noreferrer">GW92+PV6, Kds III, Sidodadi, Masaran, Sragen, Jawa Tengah 57282</a>
+    </li>
+    <li>
+        <strong>WhatsApp</strong>
+        <a href="https://wa.me/6285878153381" target="_blank" rel="noopener noreferrer">0858-7815-3381</a>
+    </li>
+    <li>
+        <strong>Email</strong>
+        <a href="mailto:pashaprasati29@gmail.com">pashaprasati29@gmail.com</a>
+    </li>
+    <li>
+        <strong>Instagram</strong>
+        <a href="https://www.instagram.com/prasa_sti/" target="_blank" rel="noopener noreferrer">@prasa_sti</a>
+    </li>
+    <li>
+        <strong>Jam operasional</strong>
+        <span>Senin–Sabtu, 10.00–17.00</span>
+    </li>
+</ul>
+<iframe class="contact-map" title="Lokasi Batik Adinata" loading="lazy"
+    src="https://www.google.com/maps?q=GW92%2BPV6%20Masaran%20Sragen&output=embed"></iframe>
                 </div>
                 <div class="contact-panel">
                     <h3 style="font:500 25px 'Playfair Display'">Kirim Pesan</h3>
-                    <form
-                        onsubmit="event.preventDefault();alert('Form ini masih demo. Hubungkan ke backend atau WhatsApp untuk menerima pesan.');">
-                        <input placeholder="Nama Lengkap" required><input type="email" placeholder="Email"
-                            required><textarea placeholder="Pesan Anda" required></textarea><button class="btn"
-                            type="submit">Kirim Pesan →</button></form>
+                    <form id="contactForm">
+    <input id="cNama" placeholder="Nama Lengkap" required>
+    <input id="cEmail" type="email" placeholder="Email" required>
+    <textarea id="cPesan" placeholder="Pesan Anda" required></textarea>
+    <button class="btn" type="submit">Kirim Pesan via WhatsApp →</button>
+</form>
                 </div>
             </div>
         </section>
@@ -121,6 +143,21 @@
         </p>
     </div>
 </footer>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pesan = [
+        'Halo Batik Adinata,',
+        '',
+        'Nama: ' + document.getElementById('cNama').value.trim(),
+        'Email: ' + document.getElementById('cEmail').value.trim(),
+        '',
+        document.getElementById('cPesan').value.trim()
+    ].join('\n');
+    window.open('https://wa.me/6285878153381?text=' + encodeURIComponent(pesan), '_blank', 'noopener');
+    this.reset();
+});
+</script>
 </body>
 
 </html>
