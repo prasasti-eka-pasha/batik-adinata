@@ -18,7 +18,7 @@
         </div>
     </header>
     <main>
-        <section class="hero"><img src="images/gallery-1.jpg" alt="Detail motif batik">
+        <section class="hero"><img src="images/banner-gallery.jpeg" alt="Detail motif batik">
             <div class="container">
                 <div class="hero-copy">
                     <div class="eyebrow">Galeri</div>
@@ -34,13 +34,23 @@
                     <h2>Ragam Karya Batik</h2>
                     <p>Beberapa pilihan motif dan detail kain Batik Adinata.</p>
                 </div>
-                <div class="gallery"><img src="images/gallery-1.jpg" alt="Detail motif batik 1"><img
-                        src="images/gallery-2.jpg" alt="Detail motif batik 2"><img src="images/gallery-3.jpg"
-                        alt="Detail motif batik 3"><img src="images/gallery-4.jpg" alt="Detail motif batik 4"><img
-                        src="images/gallery-5.jpg" alt="Detail motif batik 5"><img src="images/gallery-6.jpg"
-                        alt="Detail motif batik 6"></div>
+                <div class="gallery"><img src="images/gallery-a-1.jpeg" alt="Detail motif batik 1"><img
+                        src="images/gallery-a-2.jpeg" alt="Detail motif batik 2"><img src="images/gallery-a-3.jpeg"
+                        alt="Detail motif batik 3"><img src="images/gallery-a-4.jpeg" alt="Detail motif batik 4"><img
+                        src="images/gallery-a-5.jpeg" alt="Detail motif batik 5"><img src="images/gallery-a-6.jpeg"
+                        alt="Detail motif batik 6"><img src="images/gallery-a-7.jpeg" alt="Detail motif batik 7"><img src="images/gallery-a-8.jpeg" alt="Detail motif batik 8"><img src="images/gallery-a-9.jpeg" alt="Detail motif batik 9"><img src="images/udeng-print-cabut.jpeg" alt="Detail motif batik 10"><img src="images/gallery-a-11.jpeg" alt="Detail motif batik 11"><img src="images/gallery-a-12.jpeg" alt="Detail motif batik 12"></div>
             </div>
         </section>
+        <section style="padding-top:0">
+    <div class="container">
+        <div class="overview-contact">
+            <h3>Tertarik dengan Motif Kami?</h3>
+            <p>Lihat koleksi lengkap atau hubungi kami untuk pemesanan.</p>
+            <a class="overview-contact-btn" href="shop.html">Lihat Koleksi</a>
+            <a class="overview-contact-btn" href="contact.html" style="margin-left:10px">Hubungi Kami</a>
+        </div>
+    </div>
+</section>
     </main>
     <footer class="site-footer">
     <div class="container footer-inner">
@@ -116,6 +126,44 @@
         </p>
     </div>
 </footer>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Tutup">✕</button>
+    <button type="button" class="lb-prev" id="lbPrev" aria-label="Sebelumnya">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button type="button" class="lb-next" id="lbNext" aria-label="Berikutnya">›</button>
+    <div class="lightbox-caption" id="lbCap"></div>
+</div>
+
+<script>
+(function () {
+    var imgs = [].slice.call(document.querySelectorAll('.gallery img'));
+    var box = document.getElementById('lightbox');
+    var big = document.getElementById('lbImg');
+    var cap = document.getElementById('lbCap');
+    var i = 0;
+
+    function show(n) {
+        i = (n + imgs.length) % imgs.length;
+        big.src = imgs[i].src;
+        big.alt = imgs[i].alt;
+        cap.textContent = imgs[i].alt + '  (' + (i + 1) + '/' + imgs.length + ')';
+    }
+    function open(n) { show(n); box.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function close() { box.classList.remove('open'); document.body.style.overflow = ''; }
+
+    imgs.forEach(function (im, n) { im.addEventListener('click', function () { open(n); }); });
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', function () { show(i - 1); });
+    document.getElementById('lbNext').addEventListener('click', function () { show(i + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+        if (!box.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+    });
+})();
+</script>
 </body>
 
 </html>

@@ -33,30 +33,42 @@
                     <h2>Cerita dari Dunia Batik</h2>
                 </div>
                 <div class="grid">
-                    <article class="card article"><img src="images/blog-craft.jpg" alt="Pengrajin batik">
-                        <div class="card-body">
-                            <div class="article-date">Budaya · 20 Oktober 2026</div>
-                            <h3>Sejarah Batik di Indonesia</h3>
-                            <p class="muted">Mengenal lebih dekat bagian penting dari budaya Nusantara.</p>
-                        </div>
-                    </article>
-                    <article class="card article"><img src="images/blog-fashion.jpg" alt="Busana batik">
-                        <div class="card-body">
-                            <div class="article-date">Tips · 15 Oktober 2026</div>
-                            <h3>Tips Merawat Pakaian Batik</h3>
-                            <p class="muted">Cara sederhana menjaga kain batik tetap awet dan indah.</p>
-                        </div>
-                    </article>
-                    <article class="card article"><img src="images/blog-textile.jpg" alt="Kain batik">
-                        <div class="card-body">
-                            <div class="article-date">Gaya Hidup · 10 Oktober 2026</div>
-                            <h3>Tren Batik Modern</h3>
-                            <p class="muted">Perpaduan tradisi dan gaya modern dalam keseharian.</p>
-                        </div>
-                    </article>
+                    <article class="card article" data-open="artikel-1"><img src="images/blog-craft.jpg" alt="Pengrajin batik">
+    <div class="card-body">
+        <div class="article-date">Budaya · 20 Oktober 2026</div>
+        <h3>Sejarah Batik di Indonesia</h3>
+        <p class="muted">Mengenal lebih dekat bagian penting dari budaya Nusantara.</p>
+        <span class="read-more">Baca selengkapnya →</span>
+    </div>
+</article>
+<article class="card article" data-open="artikel-2"><img src="images/blog-fashion.jpg" alt="Busana batik">
+    <div class="card-body">
+        <div class="article-date">Tips · 15 Oktober 2026</div>
+        <h3>Tips Merawat Pakaian Batik</h3>
+        <p class="muted">Cara sederhana menjaga kain batik tetap awet dan indah.</p>
+        <span class="read-more">Baca selengkapnya →</span>
+    </div>
+</article>
+<article class="card article" data-open="artikel-3"><img src="images/blog-textile.jpg" alt="Kain batik">
+    <div class="card-body">
+        <div class="article-date">Gaya Hidup · 10 Oktober 2026</div>
+        <h3>Tren Batik Modern</h3>
+        <p class="muted">Perpaduan tradisi dan gaya modern dalam keseharian.</p>
+        <span class="read-more">Baca selengkapnya →</span>
+    </div>
+</article>
                 </div>
             </div>
         </section>
+        <section style="padding-top:0">
+    <div class="container">
+        <div class="overview-contact">
+            <h3>Suka dengan Cerita Kami?</h3>
+            <p>Temukan koleksi batik pilihan Batik Adinata.</p>
+            <a class="overview-contact-btn" href="shop.html">Lihat Koleksi →</a>
+        </div>
+    </div>
+</section>
     </main>
     <footer class="site-footer">
     <div class="container footer-inner">
@@ -132,6 +144,66 @@
         </p>
     </div>
 </footer>
+<div class="modal-article" id="artModal" aria-hidden="true">
+    <div class="modal-article-box" role="dialog" aria-modal="true">
+        <button type="button" class="modal-article-close" id="artClose" aria-label="Tutup">✕</button>
+        <div id="artContent"></div>
+    </div>
+</div>
+
+<div id="artikel-1" hidden>
+    <div class="article-date">Budaya · 20 Oktober 2026</div>
+    <h2>Sejarah Batik di Indonesia</h2>
+    <p>Batik adalah kain bermotif yang dibuat dengan menutup bagian tertentu menggunakan malam (lilin), lalu diwarnai. Tradisi ini telah berkembang selama berabad-abad di Nusantara, terutama di Jawa, dan setiap daerah memiliki motif serta makna yang khas.</p>
+    <p>Pada 2 Oktober 2009, UNESCO menetapkan batik Indonesia sebagai Warisan Budaya Takbenda Kemanusiaan. Sejak itu, setiap 2 Oktober diperingati sebagai Hari Batik Nasional.</p>
+    <p>Kini batik tidak hanya dipakai pada acara adat, tetapi juga di kantor, sekolah, dan keseharian. Memakainya berarti ikut menjaga tradisi tetap hidup.</p>
+</div>
+
+<div id="artikel-2" hidden>
+    <div class="article-date">Tips · 15 Oktober 2026</div>
+    <h2>Tips Merawat Pakaian Batik</h2>
+    <p>Batik yang dirawat dengan baik akan awet dan warnanya tetap indah. Beberapa kebiasaan sederhana yang bisa dilakukan:</p>
+    <ul>
+        <li>Cuci dengan tangan menggunakan deterjen lembut, dan hindari pemutih.</li>
+        <li>Jangan diperas atau digosok terlalu keras.</li>
+        <li>Jemur di tempat teduh, bukan di bawah sinar matahari langsung.</li>
+        <li>Setrika dari sisi dalam dengan suhu sedang.</li>
+        <li>Simpan di tempat kering dan bersih, dan lipat dengan rapi.</li>
+    </ul>
+</div>
+
+<div id="artikel-3" hidden>
+    <div class="article-date">Gaya Hidup · 10 Oktober 2026</div>
+    <h2>Tren Batik Modern</h2>
+    <p>Batik terus berkembang mengikuti zaman. Motif tradisional kini hadir dalam potongan yang lebih modern, mulai dari kemeja, dress, hingga aksesori seperti udeng dan kain untuk seragam.</p>
+    <p>Perpaduan ini membuat batik terasa dekat dengan anak muda, tanpa menghilangkan nilai tradisi di balik setiap motifnya.</p>
+</div>
+
+<script>
+(function () {
+    var modal = document.getElementById('artModal');
+    var content = document.getElementById('artContent');
+
+    function open(id) {
+        var src = document.getElementById(id);
+        if (!src) return;
+        content.innerHTML = src.innerHTML;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function close() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open]').forEach(function (el) {
+        el.addEventListener('click', function () { open(el.getAttribute('data-open')); });
+    });
+    document.getElementById('artClose').addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 </body>
 
 </html>
