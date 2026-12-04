@@ -430,6 +430,25 @@ footer .copyright {
 }
 .shop-modern-content .product-order-btn{margin-top:16px;margin-bottom:14px}
 .shop-modern-content .btn-cart{margin-top:0}
+/* JENDELA KATEGORI */
+.cat-modal{position:fixed;inset:0;z-index:920;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(35,18,10,.6);opacity:0;visibility:hidden;transition:.25s;font-family:Arial,sans-serif}
+.cat-modal.open{opacity:1;visibility:visible}
+.cat-box{position:relative;width:min(980px,100%);max-height:90vh;overflow-y:auto;background:#fbf7f0;border-radius:16px;padding:30px;box-shadow:0 20px 50px rgba(35,18,10,.4)}
+.cat-box h3{margin:0 0 6px;color:#493728;font-size:26px}
+.cat-box .sub{margin:0 0 22px;color:#766655;font-size:14px}
+.cat-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:none;border-radius:50%;background:#e8dcc8;color:#493728;font-size:18px;cursor:pointer}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.cat-item{display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(65,45,25,.10)}
+.cat-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.cat-item-body{display:flex;flex-direction:column;flex:1;padding:14px 14px 16px}
+.cat-item-body h4{margin:0 0 6px;color:#493728;font-size:16px;line-height:1.4}
+.cat-item-price{margin:0 0 12px;color:#A87932;font-weight:800;font-size:18px}
+.cat-item .btn-cart{margin-top:auto;padding:11px 12px;font-size:14px}
+.cat-item .product-order-btn{display:block;width:100%;margin-top:10px;padding:10px 12px;border:2px solid #493728;border-radius:10px;background:transparent;color:#493728;font-size:14px;font-weight:bold;text-align:center;box-sizing:border-box}
+.cat-item .product-order-btn:hover{background:#493728;color:#fff}
+.cat-foot{margin-top:22px;text-align:center}
+.cat-foot button{padding:13px 22px;border:none;border-radius:10px;background:#321d12;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
+@media(max-width:600px){.cat-box{padding:22px 16px}.cat-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
 </style>
 
 <section class="shop-modern">
@@ -652,7 +671,17 @@ footer .copyright {
         </form>
     </div>
 </div>
-
+<div class="cat-modal" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catTitle">
+    <div class="cat-box">
+        <button type="button" class="cat-close" id="catClose" aria-label="Tutup">✕</button>
+        <h3 id="catTitle"></h3>
+        <p class="sub" id="catDesc"></p>
+        <div class="cat-grid" id="catGrid"></div>
+        <div class="cat-foot">
+            <button type="button" id="catToCart">🛒 Lihat Keranjang</button>
+        </div>
+    </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -736,7 +765,7 @@ footer .copyright {
                 '<img src="' + p.img + '" alt="' + p.name + '">' +
                 '<div>' +
                 '<p class="cart-item-name">' + p.name + '</p>' +
-                '<p class="cart-item-meta">Size: ' + item.size + ' · ' + rupiah(p.price) + '</p>' +
+                '<p class="cart-item-meta">' + rupiah(p.price) + '</p>' +
                 '<div class="cart-item-row">' +
                 '<div class="qty-control">' +
                 '<button type="button" data-minus="' + idx + '" aria-label="Kurangi">−</button>' +
@@ -815,7 +844,46 @@ footer .copyright {
     $('btnBack').addEventListener('click', function () { modal.classList.remove('open'); drawer.classList.add('open'); });
     $('checkoutForm').addEventListener('submit', submitOrder);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+/* ===== JENDELA KATEGORI ===== */
+var catModal = $('catModal');
 
+function openCat(catId) {
+    var cat = CATEGORIES[catId];
+    if (!cat) return;
+    $('catTitle').textContent = cat.title;
+    $('catDesc').textContent = cat.desc;
+    $('catGrid').innerHTML = Object.keys(PRODUCTS).filter(function (id) {
+        return PRODUCTS[id].cat === catId;
+    }).map(function (id) {
+        var p = PRODUCTS[id];
+        var wa = 'https://wa.me/' + WA_NUMBER + '?text=' +
+            encodeURIComponent('Halo Batik Adinata, saya ingin memesan ' + p.name + ' dengan harga ' + rupiah(p.price) + '.');
+        return '<div class="cat-item">' +
+            '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+            '<div class="cat-item-body">' +
+            '<h4>' + p.name + '</h4>' +
+            '<p class="cat-item-price">' + rupiah(p.price) + '</p>' +
+            '<button type="button" class="btn-cart" data-add="' + id + '">+ Tambah ke Keranjang</button>' +
+            '<a class="product-order-btn" href="' + wa + '" target="_blank" rel="noopener noreferrer">Pesan Sekarang ↗</a>' +
+            '</div></div>';
+    }).join('');
+    catModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCat() {
+    catModal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+$('catClose').addEventListener('click', closeCat);
+catModal.addEventListener('click', function (e) { if (e.target === catModal) closeCat(); });
+$('catToCart').addEventListener('click', function () { closeCat(); openCart(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCat(); });
+
+/* buka kategori otomatis dari link Home: shop.html?kategori=... */
+var kategoriDariLink = new URLSearchParams(location.search).get('kategori');
+if (kategoriDariLink) openCat(kategoriDariLink);
     load();
     render();
 })();
