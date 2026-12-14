@@ -791,7 +791,7 @@ footer .copyright {
         if (!cart.length) return;
         $('checkoutRows').innerHTML = cart.map(function (item) {
             var p = PRODUCTS[item.id];
-            return '<tr><td>' + p.name + '</td><td>' + item.size + '</td>' +
+            return '<tr><td>' + p.name + '</td>' +
                 '<td class="num">' + item.qty + '</td>' +
                 '<td class="num">' + rupiah(p.price) + '</td>' +
                 '<td class="num">' + rupiah(p.price * item.qty) + '</td></tr>';
@@ -813,7 +813,6 @@ footer .copyright {
         cart.forEach(function (item, i) {
             var p = PRODUCTS[item.id];
             lines.push((i + 1) + '. ' + p.name);
-            lines.push('   Size: ' + item.size);
             lines.push('   Qty: ' + item.qty + ' x ' + rupiah(p.price) + ' = ' + rupiah(p.price * item.qty));
         });
         lines.push('', 'Total: ' + rupiah(total()), '');
@@ -883,7 +882,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
 
 /* buka kategori otomatis dari link Home: shop.html?kategori=... */
 var kategoriDariLink = new URLSearchParams(location.search).get('kategori');
-if (kategoriDariLink) openCat(kategoriDariLink);
+if (kategoriDariLink && typeof CATEGORIES !== 'undefined') openCat(kategoriDariLink);
     load();
     render();
 })();
