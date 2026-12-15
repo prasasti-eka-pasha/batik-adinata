@@ -7,6 +7,28 @@
     <title>Contact | Batik Adinata</title>
     <link rel="stylesheet" href="style.css">
     <meta name="description" content="Hubungi Batik Adinata di Masaran, Sragen untuk informasi dan pemesanan batik lewat WhatsApp.">
+<style>
+.ct-tabs{display:flex;gap:6px;margin:14px 0 18px;padding:5px;background:#efe4d1;border-radius:12px}
+.ct-tab{flex:1;padding:11px 10px;border:none;border-radius:8px;background:transparent;color:#6b5238;font:600 14.5px 'DM Sans',Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.ct-tab:hover{color:#321d12}
+.ct-tab[aria-selected="true"]{background:#fff;color:#321d12;box-shadow:0 2px 8px rgba(65,45,25,.15)}
+.ct-pane[hidden]{display:none}
+.kf{display:grid;gap:14px}
+.kf label{display:block;margin-bottom:6px;color:#493728;font-size:14px;font-weight:700}
+.kf label i{color:#a14b3b;font-style:normal}
+.kf input,.kf select,.kf textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #d9c9b0;border-radius:8px;background:#fbf7f0;color:#493728;font:inherit;font-size:15px}
+.kf textarea{min-height:130px;resize:vertical}
+.kf input:focus,.kf select:focus,.kf textarea:focus{outline:2px solid #bd9b6a;outline-offset:1px;background:#fff}
+.kf .bad{border-color:#a14b3b;background:#fdf3f0}
+.kf-err{display:none;margin-top:5px;color:#a14b3b;font-size:13px}
+.kf-err.show{display:block}
+.kf-count{margin-top:4px;color:#766655;font-size:12px;text-align:right}
+.kf-note{margin:0 0 16px;color:#766655;font-size:14px;line-height:1.7}
+.kf-ok{display:none;padding:13px 15px;border-radius:10px;background:#e9f6df;border:1px solid #cfe5bd;color:#25301d;font-size:14px;line-height:1.6}
+.kf-ok.show{display:block}
+.kf-info{margin-top:16px;padding-top:14px;border-top:1px solid #e0d2ba;color:#766655;font-size:13.5px;line-height:1.75}
+.kf-info ol{margin:6px 0 10px;padding-left:19px}
+</style>
 </head>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2360351f'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23bd8b4e' font-family='Georgia,serif'>B</text></svg>">
 <body>
@@ -59,12 +81,80 @@
                 </div>
                 <div class="contact-panel">
                     <h3 style="font:500 25px 'Playfair Display'">Kirim Pesan</h3>
+                    <div class="ct-tabs" role="tablist" aria-label="Jenis pesan">
+    <button class="ct-tab" role="tab" id="tabUmum" aria-controls="paneUmum" aria-selected="true" type="button">Pesan Umum</button>
+    <button class="ct-tab" role="tab" id="tabKomplain" aria-controls="paneKomplain" aria-selected="false" type="button">Komplain</button>
+</div>
+<div class="ct-pane" id="paneUmum" role="tabpanel" aria-labelledby="tabUmum">
                     <form id="contactForm">
     <input id="cNama" placeholder="Nama Lengkap" required>
     <input id="cEmail" type="email" placeholder="Email" required>
     <textarea id="cPesan" placeholder="Pesan Anda" required></textarea>
     <button class="btn" type="submit">Kirim Pesan via WhatsApp →</button>
 </form>
+</div>
+
+<div class="ct-pane" id="paneKomplain" role="tabpanel" aria-labelledby="tabKomplain" hidden>
+    <p class="kf-note">Ada kendala dengan pesanan Anda? Isi formulir ini. Kolom bertanda <span style="color:#a14b3b">*</span> wajib diisi. WhatsApp akan terbuka dengan pesan yang sudah terisi, lalu tekan tombol kirim di WhatsApp.</p>
+    <form class="kf" id="komplainForm" novalidate>
+        <div>
+            <label for="kNama">Nama Lengkap <i>*</i></label>
+            <input type="text" id="kNama" placeholder="Nama sesuai pemesanan" autocomplete="name">
+            <div class="kf-err" id="eNama">Nama wajib diisi.</div>
+        </div>
+        <div>
+            <label for="kHp">No. WhatsApp <i>*</i></label>
+            <input type="tel" id="kHp" placeholder="08xxxxxxxxxx" autocomplete="tel">
+            <div class="kf-err" id="eHp">Isi nomor WhatsApp yang valid (9 sampai 15 angka).</div>
+        </div>
+        <div>
+            <label for="kProduk">Produk yang Dikomplain <i>*</i></label>
+            <select id="kProduk">
+                <option value="">Pilih produk</option>
+                <option>Udeng Print Cabut</option>
+                <option>Udeng Print Malam</option>
+                <option>Kain Batik untuk Seragam</option>
+                <option>Lebih dari satu produk</option>
+                <option>Bukan soal produk</option>
+            </select>
+            <div class="kf-err" id="eProduk">Pilih produk yang dikomplain.</div>
+        </div>
+        <div>
+            <label for="kTanggal">Tanggal Pemesanan (boleh dikosongkan)</label>
+            <input type="date" id="kTanggal">
+        </div>
+        <div>
+            <label for="kJenis">Jenis Komplain <i>*</i></label>
+            <select id="kJenis">
+                <option value="">Pilih jenis komplain</option>
+                <option>Produk tidak sesuai pesanan</option>
+                <option>Produk rusak atau cacat</option>
+                <option>Pesanan terlambat atau belum sampai</option>
+                <option>Jumlah barang kurang</option>
+                <option>Pelayanan atau respons penjual</option>
+                <option>Lainnya</option>
+            </select>
+            <div class="kf-err" id="eJenis">Pilih jenis komplain.</div>
+        </div>
+        <div>
+            <label for="kIsi">Isi Komplain <i>*</i></label>
+            <textarea id="kIsi" maxlength="800" placeholder="Ceritakan kendala Anda: apa yang terjadi, kapan, dan solusi yang Anda harapkan."></textarea>
+            <div class="kf-count"><span id="kCount">0</span>/800</div>
+            <div class="kf-err" id="eIsi">Ceritakan komplain Anda minimal 10 karakter.</div>
+        </div>
+        <button class="btn" type="submit">Kirim Komplain via WhatsApp →</button>
+        <div class="kf-ok" id="kOk" role="status">WhatsApp dibuka dengan pesan komplain Anda. Tekan tombol kirim di WhatsApp. Jika tidak terbuka, izinkan pop-up dari situs ini lalu coba lagi.</div>
+    </form>
+    <div class="kf-info">
+        <b>Alur penanganan</b>
+        <ol>
+            <li>Kirim formulir, lalu kirim pesan yang terbuka di WhatsApp.</li>
+            <li>Lampirkan foto bukti di percakapan WhatsApp bila ada.</li>
+            <li>Kami menghubungi Anda untuk mencari solusi pada jam operasional.</li>
+        </ol>
+        Data formulir tidak disimpan oleh website.
+    </div>
+</div>
                 </div>
             </div>
         </section>
@@ -157,6 +247,83 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
     window.open('https://wa.me/6285878153381?text=' + encodeURIComponent(pesan), '_blank', 'noopener');
     this.reset();
 });
+</script>
+<script>
+(function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+
+    var tabs = { umum: $('tabUmum'), komplain: $('tabKomplain') };
+    var panes = { umum: $('paneUmum'), komplain: $('paneKomplain') };
+    function show(name) {
+        Object.keys(tabs).forEach(function (k) {
+            var on = k === name;
+            tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+            panes[k].hidden = !on;
+        });
+    }
+    tabs.umum.addEventListener('click', function () { show('umum'); });
+    tabs.komplain.addEventListener('click', function () { show('komplain'); });
+    if (location.hash === '#komplain') show('komplain');
+    window.addEventListener('hashchange', function () {
+        show(location.hash === '#komplain' ? 'komplain' : 'umum');
+    });
+
+    var WA_NUMBER = '6285878153381';
+    var form = $('komplainForm');
+    function formatTanggal(iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function mark(el, errEl, bad) {
+        el.classList.toggle('bad', bad);
+        errEl.classList.toggle('show', bad);
+        return !bad;
+    }
+    $('kIsi').addEventListener('input', function () { $('kCount').textContent = this.value.length; });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nama = $('kNama').value.trim();
+        var hp = $('kHp').value.trim();
+        var digits = hp.replace(/[\s\-+()]/g, '');
+        var produk = $('kProduk').value;
+        var jenis = $('kJenis').value;
+        var isi = $('kIsi').value.trim();
+        var tanggal = $('kTanggal').value;
+
+        var ok = true;
+        ok = mark($('kNama'), $('eNama'), !nama) && ok;
+        ok = mark($('kHp'), $('eHp'), !/^\d{9,15}$/.test(digits)) && ok;
+        ok = mark($('kProduk'), $('eProduk'), !produk) && ok;
+        ok = mark($('kJenis'), $('eJenis'), !jenis) && ok;
+        ok = mark($('kIsi'), $('eIsi'), isi.length < 10) && ok;
+        if (!ok) {
+            var first = form.querySelector('.bad');
+            if (first) first.focus();
+            return;
+        }
+
+        var lines = ['Halo Batik Adinata, saya ingin menyampaikan komplain.', ''];
+        lines.push('Nama: ' + nama);
+        lines.push('No. WhatsApp: ' + hp);
+        lines.push('Produk: ' + produk);
+        if (tanggal) lines.push('Tanggal Pemesanan: ' + formatTanggal(tanggal));
+        lines.push('Jenis Komplain: ' + jenis);
+        lines.push('', 'Isi Komplain:', isi, '', 'Terima kasih.');
+
+        window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+        $('kOk').classList.add('show');
+        form.reset();
+        $('kCount').textContent = '0';
+    });
+
+    ['kNama', 'kHp', 'kProduk', 'kJenis', 'kIsi'].forEach(function (id) {
+        ['input', 'change'].forEach(function (ev) {
+            $(id).addEventListener(ev, function () {
+                this.classList.remove('bad');
+                var err = $('e' + id.slice(1)); if (err) err.classList.remove('show');
+            });
+        });
+    });
+})();
 </script>
 </body>
 
