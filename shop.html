@@ -690,10 +690,15 @@ footer .copyright {
 
     /* DATA PRODUK: edit harga, size, dan nomor WA di sini */
     var WA_NUMBER = '6285878153381';
+        var CATEGORIES = {
+        'udeng-print-cabut':  { title: 'Udeng Print Cabut',        desc: 'Udeng bermotif batik dengan teknik print cabut.' },
+        'udeng-print-malam':  { title: 'Udeng Print Malam',        desc: 'Udeng bermotif batik dengan teknik print malam.' },
+        'kain-batik-seragam': { title: 'Kain Batik untuk Seragam', desc: 'Kain batik dengan beragam motif untuk kebutuhan seragam.' }
+    };
     var PRODUCTS = {
-        'udeng-cabut':  { name: 'Udeng Print Cabut',        price: 26000, img: 'images/udeng-print-cabut.jpeg',        sizes: ['All Size','S','M','L'] },
-        'udeng-malam':  { name: 'Udeng Print Malam',        price: 31000, img: 'images/udeng-print-malam.jpeg',        sizes: ['All Size','S','M','L'] },
-        'kain-seragam': { name: 'Kain Batik untuk Seragam', price: 25000, img: 'images/kain-batik-untuk-seragam.jpeg', sizes: ['S','M','L','XL'] }
+        'udeng-cabut':  { cat: 'udeng-print-cabut',  name: 'Udeng Print Cabut',        price: 26000, img: 'images/udeng-print-cabut.jpeg' },
+        'udeng-malam':  { cat: 'udeng-print-malam',  name: 'Udeng Print Malam',        price: 31000, img: 'images/udeng-print-malam.jpeg' },
+        'kain-seragam': { cat: 'kain-batik-seragam', name: 'Kain Batik untuk Seragam', price: 25000, img: 'images/kain-batik-untuk-seragam.jpeg' }
     };
     var STORAGE_KEY = 'batikAdinataCart';
     var cart = []; // [{id, size, qty}]
