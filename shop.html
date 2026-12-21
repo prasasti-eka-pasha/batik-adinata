@@ -449,6 +449,35 @@ footer .copyright {
 .cat-foot{margin-top:22px;text-align:center}
 .cat-foot button{padding:13px 22px;border:none;border-radius:10px;background:#321d12;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
 @media(max-width:600px){.cat-box{padding:22px 16px}.cat-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+/* TOMBOL LIHAT MOTIF */
+.btn-category {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 13px;
+    border: 1px solid #A87932;
+    border-radius: 10px;
+    background: #f4eee4;
+    color: #493728;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-category:hover {
+    background: #A87932;
+    color: #fff;
+}
+/* rapikan kartu jenis */
+.shop-modern-grid article .shop-modern-content > p:not(.product-price){margin-bottom:18px}
+.shop-modern-grid article .btn-category{margin-top:auto;margin-bottom:0}
+
+/* rapikan jendela motif */
+.cat-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.cat-item{width:240px}
+.cat-item img{aspect-ratio:4/3}
+@media(max-width:600px){.cat-item{width:calc(50% - 6px)}}
 </style>
 
 <section class="shop-modern">
@@ -517,15 +546,13 @@ footer .copyright {
                         Udeng bermotif batik dengan teknik print cabut
                         yang menghadirkan tampilan khas dan menarik.
                     </p>
-                    <a
-    href="https://wa.me/6285878153381?text=Halo%20Batik%20Adinata,%20saya%20ingin%20memesan%20Udeng%20Print%20Cabut%20dengan%20harga%20Rp26.000."
-    class="product-order-btn"
-    target="_blank"
-    rel="noopener noreferrer">
-    Pesan Sekarang ↗
-</a>
+                    <button type="button"
+        class="btn-category"
+        data-category="udeng-print-cabut">
+    Lihat Motif
+</button>
+                   
 
-<button type="button" class="btn-cart" data-add="udeng-cabut">+ Tambah ke Keranjang</button>
 
                     <div class="shop-modern-line"></div>
 
@@ -554,15 +581,14 @@ footer .copyright {
                         Udeng dengan motif batik teknik print malam
                         yang memiliki karakter motif tradisional.
                     </p>
-                    <a
-    href="https://wa.me/6285878153381?text=Halo%20Batik%20Adinata,%20saya%20ingin%20memesan%20Udeng%20Print%20Malam%20dengan%20harga%20Rp31.000."
-    class="product-order-btn"
-    target="_blank"
-    rel="noopener noreferrer">
-    Pesan Sekarang ↗
-</a>
+                    <button type="button"
+        class="btn-category"
+        data-category="udeng-print-malam">
+    Lihat Motif
+</button>
+                   
 
-<button type="button" class="btn-cart" data-add="udeng-malam">+ Tambah ke Keranjang</button>
+
                     <div class="shop-modern-line"></div>
 
                 </div>
@@ -590,15 +616,14 @@ footer .copyright {
                         Kain batik untuk kebutuhan seragam dengan
                         pilihan motif dan corak yang menarik.
                     </p>
-                    <a
-    href="https://wa.me/6285878153381?text=Halo%20Batik%20Adinata,%20saya%20ingin%20memesan%20Batik%20untuk%20Seragam%20dengan%20harga%20Rp25.000."
-    class="product-order-btn"
-    target="_blank"
-    rel="noopener noreferrer">
-    Pesan Sekarang ↗
-</a>
+                    <button type="button"
+        class="btn-category"
+        data-category="kain-batik-seragam">
+    Lihat Motif
+</button>
+                    
 
-<button type="button" class="btn-cart" data-add="kain-seragam">+ Tambah ke Keranjang</button>
+
 
                     <div class="shop-modern-line"></div>
 
@@ -695,11 +720,63 @@ footer .copyright {
         'udeng-print-malam':  { title: 'Udeng Print Malam',        desc: 'Udeng bermotif batik dengan teknik print malam.' },
         'kain-batik-seragam': { title: 'Kain Batik untuk Seragam', desc: 'Kain batik dengan beragam motif untuk kebutuhan seragam.' }
     };
-    var PRODUCTS = {
-        'udeng-cabut':  { cat: 'udeng-print-cabut',  name: 'Udeng Print Cabut',        price: 26000, img: 'images/udeng-print-cabut.jpeg' },
-        'udeng-malam':  { cat: 'udeng-print-malam',  name: 'Udeng Print Malam',        price: 31000, img: 'images/udeng-print-malam.jpeg' },
-        'kain-seragam': { cat: 'kain-batik-seragam', name: 'Kain Batik untuk Seragam', price: 25000, img: 'images/kain-batik-untuk-seragam.jpeg' }
-    };
+    
+var PRODUCTS = {
+    // UDENG PRINT CABUT
+    'udeng-cabut': {
+        cat: 'udeng-print-cabut',
+        name: 'Udeng Cabut Surya Bahari',
+        price: 26000,
+        img: 'images/udeng-cabut-motif-1.webp'
+    },
+    'udeng-cabut-2': {
+        cat: 'udeng-print-cabut',
+        name: 'Udeng Cabut Sekar Nilam',
+        price: 26000,
+        img: 'images/udeng-cabut-motif-2.webp'
+    },
+
+    // UDENG PRINT MALAM
+    'udeng-malam': {
+        cat: 'udeng-print-malam',
+        name: 'Udeng Malam Sulur Kencana',
+        price: 31000,
+        img: 'images/udeng-malam-motif-1.webp'
+    },
+    'udeng-malam-2': {
+        cat: 'udeng-print-malam',
+        name: 'Udeng Malam Tirta Emas',
+        price: 31000,
+        img: 'images/udeng-malam-motif-2.webp'
+    },
+    'udeng-malam-3': {
+        cat: 'udeng-print-malam',
+        name: 'Udeng Malam Sogan Klasik',
+        price: 31000,
+        img: 'images/udeng-malam-motif-3.webp'
+    },
+
+    // KAIN BATIK UNTUK SERAGAM
+    'kain-seragam': {
+        cat: 'kain-batik-seragam',
+        name: 'Batik Puspa Kirana',
+        price: 25000,
+        img: 'images/kain-seragam-motif-1.webp'
+    },
+    'kain-seragam-2': {
+        cat: 'kain-batik-seragam',
+        name: 'Batik Ceplok Samudra',
+        price: 25000,
+        img: 'images/kain-seragam-motif-2.jpeg'
+    },
+    'kain-seragam-3': {
+        cat: 'kain-batik-seragam',
+        name: 'Batik Sulur Terakota',
+        price: 25000,
+        img: 'images/kain-seragam-motif-3.jpeg'
+    }
+};
+
     var STORAGE_KEY = 'batikAdinataCart';
     var cart = []; // [{id, size, qty}]
 
@@ -836,6 +913,11 @@ footer .copyright {
 
     document.addEventListener('click', function (e) {
         var t = e.target;
+
+        if (t.dataset.category) {
+            return openCat(t.dataset.category);
+        }
+
         if (t.dataset.add) return addToCart(t.dataset.add);
         if (t.dataset.plus !== undefined) return changeQty(+t.dataset.plus, 1);
         if (t.dataset.minus !== undefined) return changeQty(+t.dataset.minus, -1);

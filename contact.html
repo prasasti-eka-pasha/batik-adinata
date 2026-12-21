@@ -113,15 +113,35 @@
             <div class="kf-err" id="eHp">Isi nomor WhatsApp yang valid (9 sampai 15 angka).</div>
         </div>
         <div>
-            <label for="kProduk">Produk yang Dikomplain <i>*</i></label>
-            <select id="kProduk">
-                <option value="">Pilih produk</option>
-                <option>Udeng Print Cabut</option>
-                <option>Udeng Print Malam</option>
-                <option>Kain Batik untuk Seragam</option>
-                <option>Lebih dari satu produk</option>
-                <option>Bukan soal produk</option>
-            </select>
+            
+            
+<label for="kProduk">Produk yang Dikomplain <i>*</i></label>
+<select id="kProduk">
+    <option value="">Pilih produk</option>
+
+    <optgroup label="Udeng Print Malam - Rp31.000">
+        <option>Udeng Print Malam - Sulur Kencana</option>
+        <option>Udeng Print Malam - Tirta Emas</option>
+        <option>Udeng Print Malam - Sogan Klasik</option>
+    </optgroup>
+
+    <optgroup label="Udeng Print Cabut - Rp26.000">
+        <option>Udeng Print Cabut - Surya Bahari</option>
+        <option>Udeng Print Cabut - Sekar Nilam</option>
+    </optgroup>
+
+    <optgroup label="Batik Seragam - Rp25.000">
+        <option>Batik Seragam - Puspa Kirana</option>
+        <option>Batik Seragam - Ceplok Samudra</option>
+        <option>Batik Seragam - Sulur Terakota</option>
+    </optgroup>
+
+    <option>Lebih dari satu produk</option>
+    <option>Bukan soal produk</option>
+</select>
+<div class="kf-err" id="eProduk">Pilih produk yang dikomplain.</div>
+<div class="kf-prod" id="kProdPreview" hidden></div>
+
             <div class="kf-err" id="eProduk">Pilih produk yang dikomplain.</div>
             <div class="kf-prod" id="kProdPreview" hidden></div>
         </div>
@@ -130,18 +150,19 @@
             <input type="date" id="kTanggal">
         </div>
         <div>
-            <label for="kJenis">Jenis Komplain <i>*</i></label>
-            <select id="kJenis">
-                <option value="">Pilih jenis komplain</option>
-                <option>Produk tidak sesuai pesanan</option>
-                <option>Produk rusak atau cacat</option>
-                <option>Pesanan terlambat atau belum sampai</option>
-                <option>Jumlah barang kurang</option>
-                <option>Pelayanan atau respons penjual</option>
-                <option>Lainnya</option>
-            </select>
-            <div class="kf-err" id="eJenis">Pilih jenis komplain.</div>
-        </div>
+            
+<label for="kJenis">Jenis Komplain <i>*</i></label>
+<select id="kJenis">
+    <option value="">Pilih jenis komplain</option>
+    <option>Produk tidak sesuai pesanan</option>
+    <option>Produk rusak atau cacat</option>
+    <option>Pesanan terlambat atau belum sampai</option>
+    <option>Jumlah barang kurang</option>
+    <option>Pelayanan atau respons penjual</option>
+    <option>Lainnya</option>
+</select>
+<div class="kf-err" id="eJenis">Pilih jenis komplain.</div>
+
         <div>
             <label for="kIsi">Isi Komplain <i>*</i></label>
             <textarea id="kIsi" maxlength="800" placeholder="Ceritakan kendala Anda: apa yang terjadi, kapan, dan solusi yang Anda harapkan."></textarea>
@@ -322,21 +343,105 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
                 tampilProduk();
     });
 
-        var PRODUK = {
-        'Udeng Print Cabut': { nama: 'Udeng Print Cabut', img: 'images/udeng-print-cabut.jpeg' },
-        'Udeng Print Malam': { nama: 'Udeng Print Malam', img: 'images/udeng-print-malam.jpeg' },
-        'Kain Batik untuk Seragam': { nama: 'Kain Batik untuk Seragam', img: 'images/kain-batik-untuk-seragam.jpeg' }
-    };
-    function tampilProduk() {
-        var v = $('kProduk').value;
-        var daftar = PRODUK[v] ? [PRODUK[v]] :
-            (v === 'Lebih dari satu produk' ? Object.keys(PRODUK).map(function (k) { return PRODUK[k]; }) : []);
-        $('kProdPreview').innerHTML = daftar.map(function (p) {
-            return '<figure><img src="' + p.img + '" alt="' + p.nama + '"><figcaption>' + p.nama + '</figcaption></figure>';
-        }).join('');
-        $('kProdPreview').hidden = daftar.length === 0;
+        
+
+var PRODUK = {
+    'Udeng Print Malam - Udeng Malam Sulur Kencana': {
+        nama: 'Udeng Malam Sulur Kencana',
+        img: 'images/udeng-malam-motif-1.webp'
+    },
+    'Udeng Print Malam - Udeng Malam Tirta Emas': {
+        nama: 'Udeng Malam Tirta Emas',
+        img: 'images/udeng-malam-motif-2.webp'
+    },
+    'Udeng Print Malam - Udeng Malam Sogan Klasik': {
+        nama: 'Udeng Malam Sogan Klasik',
+        img: 'images/udeng-malam-motif-3.webp'
+    },
+    'Udeng Print Cabut - Udeng Cabut Surya Bahari': {
+        nama: 'Udeng Cabut Surya Bahari',
+        img: 'images/udeng-cabut-motif-1.webp'
+    },
+    'Udeng Print Cabut - Udeng Cabut Sekar Nilam': {
+        nama: 'Udeng Cabut Sekar Nilam',
+        img: 'images/udeng-cabut-motif-2.webp'
+    },
+    'Batik Seragam - Batik Puspa Kirana': {
+        nama: 'Batik Puspa Kirana',
+        img: 'images/kain-seragam-motif-1.webp'
+    },
+    'Batik Seragam - Batik Ceplok Samudra': {
+        nama: 'Batik Ceplok Samudra',
+        img: 'images/kain-seragam-motif-2.jpeg'
+    },
+    'Batik Seragam - Batik Sulur Terakota': {
+        nama: 'Batik Sulur Terakota',
+        img: 'images/kain-seragam-motif-3.jpeg'
     }
-    $('kProduk').addEventListener('change', tampilProduk);
+};
+
+
+
+var PRODUK = {
+    'Udeng Print Malam - Sulur Kencana': {
+        nama: 'Udeng Malam Sulur Kencana',
+        img: 'images/udeng-malam-motif-1.webp'
+    },
+    'Udeng Print Malam - Tirta Emas': {
+        nama: 'Udeng Malam Tirta Emas',
+        img: 'images/udeng-malam-motif-2.webp'
+    },
+    'Udeng Print Malam - Sogan Klasik': {
+        nama: 'Udeng Malam Sogan Klasik',
+        img: 'images/udeng-malam-motif-3.webp'
+    },
+    'Udeng Print Cabut - Surya Bahari': {
+        nama: 'Udeng Cabut Surya Bahari',
+        img: 'images/udeng-cabut-motif-1.webp'
+    },
+    'Udeng Print Cabut - Sekar Nilam': {
+        nama: 'Udeng Cabut Sekar Nilam',
+        img: 'images/udeng-cabut-motif-2.webp'
+    },
+    'Batik Seragam - Puspa Kirana': {
+        nama: 'Batik Puspa Kirana',
+        img: 'images/kain-seragam-motif-1.webp'
+    },
+    'Batik Seragam - Ceplok Samudra': {
+        nama: 'Batik Ceplok Samudra',
+        img: 'images/kain-seragam-motif-2.jpeg'
+    },
+    'Batik Seragam - Sulur Terakota': {
+        nama: 'Batik Sulur Terakota',
+        img: 'images/kain-seragam-motif-3.jpeg'
+    }
+};
+
+
+
+function tampilProduk() {
+    var v = $('kProduk').value;
+
+    var daftar = PRODUK[v] ? [PRODUK[v]] :
+        (v === 'Lebih dari satu produk'
+            ? Object.keys(PRODUK).map(function (k) {
+                return PRODUK[k];
+            })
+            : []);
+
+    $('kProdPreview').innerHTML = daftar.map(function (p) {
+        return '<figure>' +
+            '<img src="' + p.img + '" alt="' + p.nama +
+            '" onerror="this.alt=\'Gambar tidak ditemukan\'">' +
+            '<figcaption>' + p.nama + '</figcaption>' +
+            '</figure>';
+    }).join('');
+
+    $('kProdPreview').hidden = daftar.length === 0;
+}
+
+$('kProduk').addEventListener('change', tampilProduk);
+
     ['kNama', 'kHp', 'kProduk', 'kJenis', 'kIsi'].forEach(function (id) {
         ['input', 'change'].forEach(function (ev) {
             $(id).addEventListener(ev, function () {

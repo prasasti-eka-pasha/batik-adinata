@@ -999,3 +999,19 @@ footer {
     aspect-ratio: 1 / 1 !important;
     object-fit: cover !important;
 }
+/* Membuat tombol Lihat Motif sejajar */
+.shop-modern-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.shop-modern-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.shop-modern-content .btn-category {
+    margin-top: auto;
+}
